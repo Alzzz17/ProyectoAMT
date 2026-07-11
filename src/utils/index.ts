@@ -12,3 +12,11 @@ export {
   PRESET_USERS,
   authenticatePresetUser,
 } from './presetUsers';
+export {
+  formatDateToDisplay,
+  parseDisplayDate,
+  getMonthLabel,
+  getWeekdayLabels,
+  buildCalendarDays,
+  isSameDay,
+} from './date';

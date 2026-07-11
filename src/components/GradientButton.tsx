@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -8,7 +7,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import { borderRadius, colors, shadows, spacing } from '../theme';
+import { borderRadius, colors, spacing } from '../theme';
 
 interface GradientButtonProps {
   title: string;
@@ -16,6 +15,7 @@ interface GradientButtonProps {
   disabled?: boolean;
   loading?: boolean;
   style?: ViewStyle;
+  variant?: 'primary' | 'outline';
 }
 
 export function GradientButton({
@@ -24,57 +24,62 @@ export function GradientButton({
   disabled = false,
   loading = false,
   style,
+  variant = 'primary',
 }: GradientButtonProps) {
+  const isOutline = variant === 'outline';
+
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled || loading}
       style={({ pressed }) => [
-        styles.wrapper,
+        styles.button,
+        isOutline ? styles.outline : styles.primary,
         style,
         (disabled || loading) && styles.disabled,
         pressed && !disabled && styles.pressed,
       ]}
     >
-      <LinearGradient
-        colors={[colors.primary, colors.secondary]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.gradient}
-      >
-        {loading ? (
-          <ActivityIndicator color={colors.white} />
-        ) : (
-          <Text style={styles.text}>{title}</Text>
-        )}
-      </LinearGradient>
+      {loading ? (
+        <ActivityIndicator color={isOutline ? colors.textPrimary : colors.white} />
+      ) : (
+        <Text style={[styles.text, isOutline && styles.outlineText]}>{title}</Text>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
+  button: {
     borderRadius: borderRadius.md,
-    overflow: 'hidden',
-    ...shadows.md,
-  },
-  gradient: {
-    paddingVertical: spacing.md,
+    paddingVertical: 15,
     paddingHorizontal: spacing.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 52,
+    minHeight: 54,
+  },
+  primary: {
+    backgroundColor: colors.primary,
+  },
+  outline: {
+    backgroundColor: colors.surface,
+    borderWidth: 1.5,
+    borderColor: colors.border,
   },
   text: {
     color: colors.white,
     fontSize: 16,
     fontWeight: '700',
+    letterSpacing: 0.2,
+  },
+  outlineText: {
+    color: colors.textPrimary,
   },
   disabled: {
-    opacity: 0.5,
+    opacity: 0.4,
   },
   pressed: {
-    opacity: 0.9,
-    transform: [{ scale: 0.98 }],
+    opacity: 0.88,
+    transform: [{ scale: 0.99 }],
   },
 });

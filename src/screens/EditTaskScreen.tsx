@@ -1,16 +1,13 @@
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import {
+  DateInputField,
+  FormSection,
   GradientButton,
   Input,
+  KeyboardAvoidingContainer,
   OptionChipGroup,
   ScreenContainer,
   SuccessToast,
@@ -18,7 +15,7 @@ import {
 import { useTasks } from '../context';
 import { TaskPriority, TaskStatus } from '../models';
 import { HomeStackParamList } from '../navigation/types';
-import { colors, spacing } from '../theme';
+import { colors, spacing, typography } from '../theme';
 import { formatPriority, formatStatus, validateTaskForm } from '../utils';
 
 type EditRoute = RouteProp<HomeStackParamList, 'EditTask'>;
@@ -65,7 +62,9 @@ export function EditTaskScreen() {
   if (!task) {
     return (
       <ScreenContainer>
-        <Text style={styles.notFound}>Tarea no encontrada</Text>
+        <View style={styles.notFoundWrap}>
+          <Text style={styles.notFound}>Tarea no encontrada</Text>
+        </View>
       </ScreenContainer>
     );
   }
@@ -101,80 +100,98 @@ export function EditTaskScreen() {
 
   return (
     <ScreenContainer edges={['bottom']}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      <KeyboardAvoidingContainer withHeader>
         <ScrollView
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <Input
-            label="Título"
-            value={titulo}
-            onChangeText={setTitulo}
-            error={errors.titulo}
-          />
-          <Input
-            label="Descripción"
-            value={descripcion}
-            onChangeText={setDescripcion}
-            multiline
-            numberOfLines={3}
-            style={styles.textArea}
-            error={errors.descripcion}
-          />
-          <OptionChipGroup
-            label="Prioridad"
-            options={PRIORITY_OPTIONS}
-            selected={prioridad}
-            onSelect={setPrioridad}
-          />
-          <OptionChipGroup
-            label="Estado"
-            options={STATUS_OPTIONS}
-            selected={estado}
-            onSelect={setEstado}
-          />
-          <Input
-            label="Fecha"
-            value={fecha}
-            onChangeText={setFecha}
-            placeholder="DD/MM/AAAA"
-            error={errors.fecha}
-          />
-          <Input
-            label="Hora"
-            value={hora}
-            onChangeText={setHora}
-            placeholder="HH:MM"
-            error={errors.hora}
-          />
+          <View style={styles.intro}>
+            <Text style={styles.introTitle}>Editar tarea</Text>
+            <Text style={styles.introText} numberOfLines={1}>
+              {task.titulo}
+            </Text>
+          </View>
+
+          <FormSection title="Información">
+            <Input
+              label="Título"
+              value={titulo}
+              onChangeText={setTitulo}
+              error={errors.titulo}
+            />
+            <Input
+              label="Descripción"
+              value={descripcion}
+              onChangeText={setDescripcion}
+              multiline
+              numberOfLines={3}
+              error={errors.descripcion}
+            />
+          </FormSection>
+
+          <FormSection title="Estado y prioridad">
+            <OptionChipGroup
+              label="Prioridad"
+              options={PRIORITY_OPTIONS}
+              selected={prioridad}
+              onSelect={setPrioridad}
+            />
+            <OptionChipGroup
+              label="Estado"
+              options={STATUS_OPTIONS}
+              selected={estado}
+              onSelect={setEstado}
+            />
+          </FormSection>
+
+          <FormSection title="Programación">
+            <DateInputField
+              label="Fecha"
+              value={fecha}
+              onChange={setFecha}
+              error={errors.fecha}
+            />
+            <Input
+              label="Hora"
+              value={hora}
+              onChangeText={setHora}
+              placeholder="HH:MM"
+              error={errors.hora}
+            />
+          </FormSection>
+
           <GradientButton title="Guardar cambios" onPress={handleSave} />
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardAvoidingContainer>
       <SuccessToast message="¡Cambios guardados!" visible={showSuccess} />
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-  },
   scroll: {
     padding: spacing.lg,
     paddingBottom: spacing.xxl,
   },
-  textArea: {
-    minHeight: 80,
-    textAlignVertical: 'top',
+  intro: {
+    marginBottom: spacing.lg,
+    gap: spacing.xs,
+  },
+  introTitle: {
+    ...typography.h2,
+    fontSize: 22,
+  },
+  introText: {
+    ...typography.bodySmall,
+  },
+  notFoundWrap: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   notFound: {
-    textAlign: 'center',
-    marginTop: spacing.xl,
+    ...typography.body,
     color: colors.textSecondary,
-    fontSize: 16,
   },
 });

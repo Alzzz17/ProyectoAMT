@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { borderRadius, colors, spacing } from '../theme';
 
@@ -10,6 +11,7 @@ interface SuccessToastProps {
 
 export function SuccessToast({ message, visible }: SuccessToastProps) {
   const opacity = useRef(new Animated.Value(0)).current;
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (visible) {
@@ -32,7 +34,12 @@ export function SuccessToast({ message, visible }: SuccessToastProps) {
   if (!visible) return null;
 
   return (
-    <Animated.View style={[styles.toast, { opacity }]}>
+    <Animated.View
+      style={[
+        styles.toast,
+        { bottom: 100 + insets.bottom, opacity },
+      ]}
+    >
       <Text style={styles.text}>{message}</Text>
     </Animated.View>
   );
@@ -41,10 +48,9 @@ export function SuccessToast({ message, visible }: SuccessToastProps) {
 const styles = StyleSheet.create({
   toast: {
     position: 'absolute',
-    bottom: 100,
     left: spacing.lg,
     right: spacing.lg,
-    backgroundColor: colors.success,
+    backgroundColor: colors.primary,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
     borderRadius: borderRadius.md,

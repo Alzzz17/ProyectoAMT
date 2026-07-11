@@ -2,6 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
+import { Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CreateTaskScreen } from '../screens/CreateTaskScreen';
 import { EditTaskScreen } from '../screens/EditTaskScreen';
@@ -19,7 +21,7 @@ function HomeStackNavigator() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.textPrimary,
-        headerTitleStyle: { fontWeight: '700' },
+        headerTitleStyle: { fontWeight: '700', fontSize: 17 },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: colors.background },
       }}
@@ -32,39 +34,56 @@ function HomeStackNavigator() {
       <HomeStack.Screen
         name="CreateTask"
         component={CreateTaskScreen}
-        options={{ title: 'Nueva tarea' }}
+        options={{ title: 'Nueva tarea', headerShown: false }}
       />
       <HomeStack.Screen
         name="EditTask"
         component={EditTaskScreen}
-        options={{ title: 'Editar tarea' }}
+        options={{ title: 'Editar tarea', headerShown: false }}
       />
     </HomeStack.Navigator>
   );
 }
 
 export function MainNavigator() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarActiveTintColor: colors.textPrimary,
+        tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
-          backgroundColor: colors.card,
-          borderTopColor: colors.border,
+          height: 56 + insets.bottom,
           paddingTop: 4,
-          height: 60,
+          paddingBottom: insets.bottom + 2,
+          backgroundColor: colors.surface,
+          borderTopWidth: 1,
+          borderTopColor: colors.border,
+          ...(Platform.OS === 'ios'
+            ? {
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: -2 },
+                shadowOpacity: 0.04,
+                shadowRadius: 8,
+              }
+            : {}),
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
-          marginBottom: 6,
+          fontSize: 11,
+          fontWeight: '700',
+          letterSpacing: 0.3,
         },
-        tabBarIcon: ({ color, size }) => {
-          const iconName =
-            route.name === 'Inicio' ? 'home' : 'person';
-          return <Ionicons name={iconName} size={size} color={color} />;
+        tabBarIcon: ({ color, size, focused }) => {
+          const iconName = route.name === 'Inicio' ? 'home' : 'person';
+          return (
+            <Ionicons
+              name={focused ? iconName : `${iconName}-outline`}
+              size={size}
+              color={color}
+            />
+          );
         },
       })}
     >

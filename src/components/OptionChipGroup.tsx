@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { borderRadius, colors, spacing, typography } from '../theme';
+import { colors, spacing, typography } from '../theme';
 
 interface OptionChipGroupProps<T extends string> {
   label: string;
@@ -28,7 +28,11 @@ export function OptionChipGroup<T extends string>({
             <Pressable
               key={option.value}
               onPress={() => onSelect(option.value)}
-              style={[styles.chip, isActive && styles.chipActive]}
+              style={({ pressed }) => [
+                styles.chip,
+                isActive ? styles.chipActive : styles.chipInactive,
+                pressed && styles.pressed,
+              ]}
             >
               <Text style={[styles.chipText, isActive && styles.chipTextActive]}>
                 {option.label}
@@ -49,6 +53,7 @@ const styles = StyleSheet.create({
   label: {
     ...typography.label,
     marginBottom: spacing.sm,
+    color: colors.textPrimary,
   },
   chips: {
     flexDirection: 'row',
@@ -58,14 +63,15 @@ const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
-    borderRadius: borderRadius.full,
-    backgroundColor: colors.card,
+    borderRadius: 999,
+  },
+  chipInactive: {
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
   },
   chipActive: {
     backgroundColor: colors.primary,
-    borderColor: colors.primary,
   },
   chipText: {
     fontSize: 14,
@@ -76,8 +82,12 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   error: {
-    color: colors.error,
+    color: colors.textPrimary,
     fontSize: 12,
     marginTop: spacing.xs,
+    fontWeight: '600',
+  },
+  pressed: {
+    opacity: 0.8,
   },
 });

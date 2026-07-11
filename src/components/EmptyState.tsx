@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing, typography } from '../theme';
+import { borderRadius, colors, spacing, typography } from '../theme';
 
 interface EmptyStateProps {
   title: string;
@@ -18,7 +18,7 @@ export function EmptyState({
   return (
     <View style={styles.container}>
       <View style={styles.iconCircle}>
-        <Ionicons name={icon} size={48} color={colors.primary} />
+        <Ionicons name={icon} size={36} color={colors.textMuted} />
       </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.message}>{message}</Text>
@@ -35,10 +35,10 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xxl,
   },
   iconCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: `${colors.primary}15`,
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: colors.clayInset,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.lg,
@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
   message: {
     ...typography.bodySmall,
     textAlign: 'center',
-    lineHeight: 22,
+    lineHeight: 21,
+    maxWidth: 260,
   },
 });

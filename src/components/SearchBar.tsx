@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { borderRadius, colors, shadows, spacing } from '../theme';
+import { borderRadius, colors, spacing } from '../theme';
 
 interface SearchBarProps {
   value: string;
@@ -19,8 +19,8 @@ export function SearchBar({
     <View style={styles.container}>
       <Ionicons
         name="search"
-        size={20}
-        color={colors.textSecondary}
+        size={18}
+        color={colors.textMuted}
         style={styles.icon}
       />
       <TextInput
@@ -28,17 +28,19 @@ export function SearchBar({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={colors.textSecondary}
+        placeholderTextColor={colors.textMuted}
         autoCorrect={false}
+        returnKeyType="search"
       />
-      {value.length > 0 && (
-        <Ionicons
-          name="close-circle"
-          size={20}
-          color={colors.textSecondary}
+      {value.length > 0 ? (
+        <Pressable
           onPress={() => onChangeText('')}
-        />
-      )}
+          hitSlop={8}
+          accessibilityLabel="Limpiar búsqueda"
+        >
+          <Ionicons name="close-circle" size={18} color={colors.textMuted} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -47,19 +49,18 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.card,
+    backgroundColor: colors.clayInset,
     borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    ...shadows.sm,
+    paddingVertical: 11,
   },
   icon: {
     marginRight: spacing.sm,
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 15,
     color: colors.textPrimary,
-    paddingVertical: spacing.xs,
+    fontWeight: '500',
   },
 });

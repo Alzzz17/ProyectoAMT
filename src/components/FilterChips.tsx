@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { formatStatus, StatusFilter } from '../utils';
-import { borderRadius, colors, spacing } from '../theme';
+import { colors, spacing } from '../theme';
 
 const FILTERS: StatusFilter[] = [
   'todas',
@@ -36,7 +36,11 @@ export function FilterChips({ selected, onSelect }: FilterChipsProps) {
           <Pressable
             key={filter}
             onPress={() => onSelect(filter)}
-            style={[styles.chip, isActive && styles.chipActive]}
+            style={({ pressed }) => [
+              styles.chip,
+              isActive ? styles.chipActive : styles.chipInactive,
+              pressed && styles.pressed,
+            ]}
           >
             <Text style={[styles.text, isActive && styles.textActive]}>
               {filterLabels[filter]}
@@ -55,15 +59,16 @@ const styles = StyleSheet.create({
   },
   chip: {
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: borderRadius.full,
-    backgroundColor: colors.card,
+    paddingVertical: 8,
+    borderRadius: 999,
+  },
+  chipInactive: {
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
   },
   chipActive: {
     backgroundColor: colors.primary,
-    borderColor: colors.primary,
   },
   text: {
     fontSize: 13,
@@ -72,5 +77,8 @@ const styles = StyleSheet.create({
   },
   textActive: {
     color: colors.white,
+  },
+  pressed: {
+    opacity: 0.8,
   },
 });

@@ -1,8 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useState } from 'react';
 import {
-  KeyboardAvoidingView,
   Platform,
   ScrollView,
   StyleSheet,
@@ -13,11 +11,11 @@ import {
 import {
   GradientButton,
   Input,
+  KeyboardAvoidingContainer,
   ScreenContainer,
 } from '../components';
 import { useAuth } from '../context';
-import { colors, spacing, typography } from '../theme';
-import { PRESET_USERS } from '../utils';
+import { borderRadius, colors, spacing, typography } from '../theme';
 
 export function LoginScreen() {
   const { login } = useAuth();
@@ -35,29 +33,32 @@ export function LoginScreen() {
 
   return (
     <ScreenContainer>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      <KeyboardAvoidingContainer>
         <ScrollView
           contentContainerStyle={styles.scroll}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
+          bounces={Platform.OS === 'ios'}
         >
-          <View style={styles.header}>
-            <LinearGradient
-              colors={[colors.primary, colors.secondary]}
-              style={styles.logoCircle}
-            >
-              <Ionicons name="checkmark-done" size={36} color={colors.white} />
-            </LinearGradient>
-            <Text style={styles.title}>MisTareitas</Text>
-            <Text style={styles.subtitle}>
-              Organiza tu día Aquí
-            </Text>
+          <View style={styles.hero}>
+            <View style={styles.heroPattern}>
+              <View style={[styles.dot, styles.dotA]} />
+              <View style={[styles.dot, styles.dotB]} />
+              <View style={[styles.dot, styles.dotC]} />
+            </View>
+            <View style={styles.logoWrap}>
+              <Ionicons name="checkbox-outline" size={28} color={colors.white} />
+            </View>
+            <Text style={styles.brand}>MisTareitas</Text>
+            <Text style={styles.tagline}>Gestiona tus tareas con claridad</Text>
           </View>
 
-          <View style={styles.form}>
+          <View style={styles.formCard}>
+            <Text style={styles.formTitle}>Bienvenido</Text>
+            <Text style={styles.formSubtitle}>
+              Ingresa tus credenciales para continuar
+            </Text>
+
             <Input
               label="Correo electrónico"
               value={correo}
@@ -82,71 +83,89 @@ export function LoginScreen() {
               loading={loading}
               style={styles.button}
             />
-
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardAvoidingContainer>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: {
-    flex: 1,
-  },
   scroll: {
     flexGrow: 1,
-    justifyContent: 'center',
+    paddingBottom: spacing.xl,
+  },
+  hero: {
+    backgroundColor: colors.surfaceDark,
+    paddingTop: spacing.xxl,
+    paddingBottom: spacing.xxl + 20,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.xl,
-  },
-  header: {
     alignItems: 'center',
-    marginBottom: spacing.xl,
+    borderBottomLeftRadius: borderRadius.xl,
+    borderBottomRightRadius: borderRadius.xl,
+    overflow: 'hidden',
   },
-  logoCircle: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
+  heroPattern: {
+    ...StyleSheet.absoluteFillObject,
+  },
+  dot: {
+    position: 'absolute',
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  dotA: { width: 180, height: 180, top: -40, right: -50 },
+  dotB: { width: 120, height: 120, bottom: 20, left: -30 },
+  dotC: { width: 60, height: 60, top: 60, left: 40 },
+  logoWrap: {
+    width: 64,
+    height: 64,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.2)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.md,
   },
-  title: {
-    ...typography.h1,
-    marginBottom: spacing.sm,
+  brand: {
+    fontSize: 30,
+    fontWeight: '800',
+    color: colors.white,
+    letterSpacing: -0.8,
+    marginBottom: spacing.xs,
   },
-  subtitle: {
-    ...typography.bodySmall,
-    textAlign: 'center',
+  tagline: {
+    fontSize: 15,
+    color: 'rgba(255,255,255,0.65)',
+    fontWeight: '500',
   },
-  form: {
-    backgroundColor: colors.card,
-    borderRadius: 20,
+  formCard: {
+    marginTop: -28,
+    marginHorizontal: spacing.lg,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
     padding: spacing.lg,
-    shadowColor: '#6C4CF1',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.1,
-    shadowRadius: 16,
-    elevation: 6,
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...(Platform.OS === 'ios'
+      ? {
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 8 },
+          shadowOpacity: 0.08,
+          shadowRadius: 20,
+        }
+      : { elevation: 6 }),
+  },
+  formTitle: {
+    ...typography.h2,
+    fontSize: 22,
+    marginBottom: spacing.xs,
+  },
+  formSubtitle: {
+    ...typography.bodySmall,
+    marginBottom: spacing.lg,
   },
   button: {
     marginTop: spacing.sm,
-  },
-  hintBox: {
-    marginTop: spacing.lg,
-    paddingTop: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  hintTitle: {
-    ...typography.caption,
-    fontWeight: '700',
-    color: colors.textPrimary,
-    marginBottom: spacing.sm,
-  },
-  hintText: {
-    ...typography.caption,
-    marginBottom: spacing.xs,
   },
 });

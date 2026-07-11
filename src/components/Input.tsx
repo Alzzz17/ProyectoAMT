@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -14,13 +15,19 @@ interface InputProps extends TextInputProps {
   error?: string;
 }
 
-export function Input({ label, error, style, ...props }: InputProps) {
+export function Input({ label, error, style, multiline, ...props }: InputProps) {
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
-        style={[styles.input, error ? styles.inputError : null, style]}
-        placeholderTextColor={colors.textSecondary}
+        style={[
+          styles.input,
+          multiline && styles.multiline,
+          error ? styles.inputError : null,
+          style,
+        ]}
+        placeholderTextColor={colors.textMuted}
+        multiline={multiline}
         {...props}
       />
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -37,21 +44,29 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
   },
   input: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.border,
+    backgroundColor: colors.clayInset,
     borderRadius: borderRadius.md,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
+    paddingVertical: Platform.OS === 'ios' ? 15 : spacing.md,
     fontSize: 16,
     color: colors.textPrimary,
+    fontWeight: '500',
+    borderWidth: 1.5,
+    borderColor: 'transparent',
+  },
+  multiline: {
+    minHeight: 100,
+    ...(Platform.OS === 'android'
+      ? { textAlignVertical: 'top' }
+      : { paddingTop: 15 }),
   },
   inputError: {
-    borderColor: colors.error,
+    borderColor: colors.textPrimary,
   },
   error: {
-    color: colors.error,
+    color: colors.textPrimary,
     fontSize: 12,
     marginTop: spacing.xs,
+    fontWeight: '600',
   },
 });

@@ -1,8 +1,7 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, spacing, typography } from '../theme';
+import { colors } from '../theme';
 
 interface AvatarProps {
   name: string;
@@ -18,24 +17,29 @@ export function Avatar({ name, size = 80 }: AvatarProps) {
     .toUpperCase();
 
   return (
-    <LinearGradient
-      colors={[colors.primary, colors.secondary]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={[styles.avatar, { width: size, height: size, borderRadius: size / 2 }]}
+    <View
+      style={[
+        styles.avatar,
+        { width: size, height: size, borderRadius: size / 2.5 },
+      ]}
     >
-      <Text style={[styles.initials, { fontSize: size * 0.35 }]}>{initials}</Text>
-    </LinearGradient>
+      <Text style={[styles.initials, { fontSize: size * 0.34 }]}>
+        {initials}
+      </Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   avatar: {
+    backgroundColor: colors.white,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.25)',
   },
   initials: {
-    color: colors.white,
-    fontWeight: '700',
+    color: colors.textPrimary,
+    fontWeight: '800',
   },
 });

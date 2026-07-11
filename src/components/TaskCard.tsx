@@ -3,7 +3,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Task } from '../models';
-import { borderRadius, colors, shadows, spacing, typography } from '../theme';
+import { borderRadius, colors, spacing, typography } from '../theme';
 import { PriorityChip } from './PriorityChip';
 import { StatusChip } from './StatusChip';
 
@@ -16,39 +16,42 @@ interface TaskCardProps {
 export function TaskCard({ task, onEdit, onDelete }: TaskCardProps) {
   return (
     <View style={styles.card}>
-      <View style={styles.header}>
-        <Text style={styles.title} numberOfLines={1}>
-          {task.titulo}
-        </Text>
+      <View style={styles.topRow}>
+        <View style={styles.titleBlock}>
+          <Text style={styles.title} numberOfLines={1}>
+            {task.titulo}
+          </Text>
+          <Text style={styles.description} numberOfLines={2}>
+            {task.descripcion}
+          </Text>
+        </View>
         <View style={styles.actions}>
           <Pressable
             onPress={() => onEdit(task)}
             style={({ pressed }) => [styles.actionBtn, pressed && styles.pressed]}
-            hitSlop={8}
+            hitSlop={6}
+            accessibilityLabel="Editar tarea"
           >
-            <Ionicons name="create-outline" size={20} color={colors.primary} />
+            <Ionicons name="pencil" size={15} color={colors.textPrimary} />
           </Pressable>
           <Pressable
             onPress={() => onDelete(task)}
             style={({ pressed }) => [styles.actionBtn, pressed && styles.pressed]}
-            hitSlop={8}
+            hitSlop={6}
+            accessibilityLabel="Eliminar tarea"
           >
-            <Ionicons name="trash-outline" size={20} color={colors.error} />
+            <Ionicons name="trash-outline" size={15} color={colors.textMuted} />
           </Pressable>
         </View>
       </View>
 
-      <Text style={styles.description} numberOfLines={2}>
-        {task.descripcion}
-      </Text>
-
-      <View style={styles.meta}>
-        <View style={styles.metaItem}>
-          <Ionicons name="calendar-outline" size={14} color={colors.textSecondary} />
+      <View style={styles.metaRow}>
+        <View style={styles.metaPill}>
+          <Ionicons name="calendar-outline" size={13} color={colors.textMuted} />
           <Text style={styles.metaText}>{task.fecha}</Text>
         </View>
-        <View style={styles.metaItem}>
-          <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
+        <View style={styles.metaPill}>
+          <Ionicons name="time-outline" size={13} color={colors.textMuted} />
           <Text style={styles.metaText}>{task.hora}</Text>
         </View>
       </View>
@@ -63,50 +66,62 @@ export function TaskCard({ task, onEdit, onDelete }: TaskCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.surface,
     borderRadius: borderRadius.lg,
     padding: spacing.md,
-    marginBottom: spacing.md,
-    ...shadows.md,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
     marginBottom: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  topRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    marginBottom: spacing.md,
+  },
+  titleBlock: {
+    flex: 1,
   },
   title: {
     ...typography.h3,
-    flex: 1,
-    marginRight: spacing.sm,
+    fontSize: 16,
+    marginBottom: 4,
+  },
+  description: {
+    ...typography.bodySmall,
+    lineHeight: 19,
   },
   actions: {
-    flexDirection: 'row',
     gap: spacing.xs,
   },
   actionBtn: {
-    padding: spacing.xs,
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: colors.clayInset,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   pressed: {
     opacity: 0.6,
   },
-  description: {
-    ...typography.bodySmall,
-    marginBottom: spacing.md,
-    lineHeight: 20,
-  },
-  meta: {
+  metaRow: {
     flexDirection: 'row',
-    gap: spacing.md,
+    gap: spacing.sm,
     marginBottom: spacing.md,
   },
-  metaItem: {
+  metaPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
+    gap: 4,
+    backgroundColor: colors.clayInset,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 5,
+    borderRadius: borderRadius.sm,
   },
   metaText: {
-    ...typography.caption,
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.textSecondary,
   },
   chips: {
     flexDirection: 'row',

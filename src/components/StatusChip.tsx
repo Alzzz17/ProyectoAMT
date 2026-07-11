@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { TaskStatus } from '../models';
 import { formatStatus } from '../utils';
-import { borderRadius, colors, spacing } from '../theme';
+import { colors, spacing } from '../theme';
 
 interface StatusChipProps {
   status: TaskStatus;
@@ -18,7 +18,7 @@ export function StatusChip({ status, size = 'md' }: StatusChipProps) {
       style={[
         styles.chip,
         size === 'sm' && styles.chipSm,
-        { backgroundColor: `${color}18` },
+        { borderColor: color },
       ]}
     >
       <Text style={[styles.text, size === 'sm' && styles.textSm, { color }]}>
@@ -32,8 +32,10 @@ const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
-    borderRadius: borderRadius.full,
+    borderRadius: 999,
     alignSelf: 'flex-start',
+    borderWidth: 1,
+    backgroundColor: colors.white,
   },
   chipSm: {
     paddingHorizontal: 6,

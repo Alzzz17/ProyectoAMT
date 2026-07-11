@@ -1,9 +1,10 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { TaskPriority } from '../models';
 import { formatPriority } from '../utils';
-import { borderRadius, colors, spacing } from '../theme';
+import { colors, spacing } from '../theme';
 
 interface PriorityChipProps {
   priority: TaskPriority;
@@ -18,7 +19,7 @@ export function PriorityChip({ priority, size = 'md' }: PriorityChipProps) {
       style={[
         styles.chip,
         size === 'sm' && styles.chipSm,
-        { backgroundColor: `${color}18` },
+        { borderColor: color },
       ]}
     >
       <View style={[styles.dot, { backgroundColor: color }]} />
@@ -35,16 +36,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
-    borderRadius: borderRadius.full,
+    borderRadius: 999,
     alignSelf: 'flex-start',
+    borderWidth: 1,
+    backgroundColor: colors.white,
   },
   chipSm: {
     paddingHorizontal: 6,
     paddingVertical: 2,
   },
   dot: {
-    width: 6,
-    height: 6,
+    width: 5,
+    height: 5,
     borderRadius: 3,
     marginRight: spacing.xs,
   },

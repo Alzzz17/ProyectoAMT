@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 
-import { borderRadius, colors, shadows, spacing, typography } from '../theme';
+import { borderRadius, clay, colors, spacing, typography } from '../theme';
 
 interface ConfirmModalProps {
   visible: boolean;
@@ -35,26 +35,35 @@ export function ConfirmModal({
       animationType="fade"
       onRequestClose={onCancel}
     >
-      <Pressable style={styles.overlay} onPress={onCancel}>
-        <Pressable style={styles.dialog} onPress={(e) => e.stopPropagation()}>
+      <View style={styles.overlay}>
+        <Pressable style={styles.backdrop} onPress={onCancel} />
+        <View style={styles.dialog}>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.message}>{message}</Text>
           <View style={styles.actions}>
             <Pressable
               onPress={onCancel}
-              style={({ pressed }) => [styles.button, styles.cancelBtn, pressed && styles.pressed]}
+              style={({ pressed }) => [
+                styles.button,
+                styles.cancelBtn,
+                pressed && styles.pressed,
+              ]}
             >
               <Text style={styles.cancelText}>{cancelLabel}</Text>
             </Pressable>
             <Pressable
               onPress={onConfirm}
-              style={({ pressed }) => [styles.button, styles.confirmBtn, pressed && styles.pressed]}
+              style={({ pressed }) => [
+                styles.button,
+                styles.confirmBtn,
+                pressed && styles.pressed,
+              ]}
             >
               <Text style={styles.confirmText}>{confirmLabel}</Text>
             </Pressable>
           </View>
-        </Pressable>
-      </Pressable>
+        </View>
+      </View>
     </Modal>
   );
 }
@@ -67,22 +76,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: spacing.lg,
   },
+  backdrop: {
+    ...StyleSheet.absoluteFillObject,
+  },
   dialog: {
-    backgroundColor: colors.card,
-    borderRadius: borderRadius.lg,
+    ...clay.raised('lg'),
     padding: spacing.lg,
     width: '100%',
     maxWidth: 340,
-    ...shadows.lg,
+    zIndex: 1,
   },
   title: {
     ...typography.h3,
     marginBottom: spacing.sm,
+    fontWeight: '600',
   },
   message: {
     ...typography.bodySmall,
     lineHeight: 22,
     marginBottom: spacing.lg,
+    color: colors.textSecondary,
   },
   actions: {
     flexDirection: 'row',
@@ -95,12 +108,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelBtn: {
-    backgroundColor: colors.background,
-    borderWidth: 1,
-    borderColor: colors.border,
+    ...clay.inset('sm'),
   },
   confirmBtn: {
-    backgroundColor: colors.error,
+    backgroundColor: colors.primary,
   },
   cancelText: {
     fontSize: 15,
@@ -113,6 +124,6 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   pressed: {
-    opacity: 0.85,
+    opacity: 0.8,
   },
 });

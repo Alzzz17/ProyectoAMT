@@ -1,25 +1,25 @@
-import { ViewStyle } from 'react-native';
+import { Platform, ViewStyle } from 'react-native';
+
+function createShadow(
+  offsetY: number,
+  opacity: number,
+  radius: number,
+  elevation: number
+): ViewStyle {
+  return {
+    ...(Platform.OS === 'ios'
+      ? {
+          shadowColor: '#000000',
+          shadowOffset: { width: 0, height: offsetY },
+          shadowOpacity: opacity,
+          shadowRadius: radius,
+        }
+      : { elevation }),
+  };
+}
 
 export const shadows = {
-  sm: {
-    shadowColor: '#6C4CF1',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    elevation: 2,
-  } as ViewStyle,
-  md: {
-    shadowColor: '#6C4CF1',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 8,
-    elevation: 4,
-  } as ViewStyle,
-  lg: {
-    shadowColor: '#6C4CF1',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.16,
-    shadowRadius: 16,
-    elevation: 8,
-  } as ViewStyle,
+  sm: createShadow(1, 0.05, 4, 1),
+  md: createShadow(2, 0.08, 6, 2),
+  lg: createShadow(4, 0.1, 10, 4),
 } as const;
